@@ -7,15 +7,16 @@ cat <<EOF > /root/.teldrive/config.toml
 [server]
 port = 8080
 
-[db]
-data-source = "${DATABASE_URL}"
+[database]
+url = "${DATABASE_URL}"
 
 [tg]
 app-id = ${TG_APP_ID}
 app-hash = "${TG_APP_HASH}"
 
-[jwt]
-secret = "${JWT_SECRET}"
+[security]
+signing-key = "${SECURITY_SIGNING_KEY}"
+data-key = "${TELDRIVE_SECURITY_DATA_KEY}"
 EOF
 
 exec teldrive run -c /root/.teldrive/config.toml
