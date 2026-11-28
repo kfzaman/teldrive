@@ -4,8 +4,8 @@ set -e
 mkdir -p /root/.teldrive
 
 cat <<EOF > /root/.teldrive/config.toml
-[server]
-port = 8080
+[http]
+address = "0.0.0.0:8080"
 
 [database]
 url = "${DATABASE_URL}"
